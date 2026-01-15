@@ -14,8 +14,42 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: "ChainCheckAPI - Crypto Validation Layer",
-  description: "Validate crypto addresses across 100+ chains.",
+  metadataBase: new URL('https://chaincheckapi.com'),
+  title: {
+    default: "ChainCheckAPI - Crypto Address Validation API",
+    template: "%s | ChainCheckAPI",
+  },
+  description: "Validate cryptocurrency addresses across 100+ blockchain networks instantly. Secure, lightweight, and developer-friendly REST API.",
+  keywords: ["crypto address validator", "blockchain api", "bitcoin validation", "ethereum address check", "crypto api"],
+  authors: [{ name: "ChainCheckAPI Team" }],
+  creator: "ChainCheckAPI",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://chaincheckapi.com",
+    title: "ChainCheckAPI - The Lightweight Crypto Validation Layer",
+    description: "Validate cryptocurrency addresses across 100+ blockchain networks instantly. Eliminate errors and lost funds.",
+    siteName: "ChainCheckAPI",
+    images: [
+      {
+        url: "/og-image.png", // We'll need to generate this or use a placeholder
+        width: 1200,
+        height: 630,
+        alt: "ChainCheckAPI Preview",
+      },
+    ],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

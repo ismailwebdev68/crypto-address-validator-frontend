@@ -3,6 +3,27 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypeHighlight from 'rehype-highlight';
 import { notFound } from 'next/navigation';
 
+export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }) {
+    const resolvedParams = await params;
+    const slug = (resolvedParams.slug && resolvedParams.slug.length > 0) ? resolvedParams.slug[0] : 'intro';
+    const doc = getDocBySlug(slug);
+
+    if (!doc) {
+        return {
+            title: 'Page Not Found',
+        };
+    }
+
+    return {
+        title: doc.title,
+        description: doc.description,
+        openGraph: {
+            title: `${doc.title} - ChainCheckAPI Docs`,
+            description: doc.description,
+        }
+    };
+}
+
 export async function generateStaticParams() {
     const docs = getAllDocs();
     return [

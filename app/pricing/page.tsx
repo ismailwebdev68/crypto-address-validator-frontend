@@ -1,4 +1,14 @@
 import { Check, X } from 'lucide-react';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: "Pricing Plans",
+    description: "Affordable crypto address validation. Free tier available. Upgrade for high-volume enterprise limits.",
+    openGraph: {
+        title: "Pricing - ChainCheckAPI",
+        description: "Start for free. Scale to millions of validations.",
+    }
+};
 
 export default function PricingPage() {
     return (
@@ -33,6 +43,7 @@ export default function PricingPage() {
                     features={[
                         "Everything in Free",
                         "Priority Support",
+                        "Support Project Development",
                         "Good Karma ✨"
                     ]}
                     cta="Become a Supporter"
