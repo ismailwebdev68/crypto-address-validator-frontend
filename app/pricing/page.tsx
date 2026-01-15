@@ -33,7 +33,6 @@ export default function PricingPage() {
                     features={[
                         "Everything in Free",
                         "Priority Support",
-                        "Badge on GitHub",
                         "Good Karma ✨"
                     ]}
                     cta="Become a Supporter"
