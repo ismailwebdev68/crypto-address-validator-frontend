@@ -11,7 +11,7 @@ export default function PricingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl">
                 {/* Hacker Tier */}
                 <PricingCard
-                    title="Hacker"
+                    title="Basic"
                     price="$0"
                     period="/month"
                     features={[
@@ -39,12 +39,12 @@ export default function PricingPage() {
                     cta="Become a Supporter"
                     ctaLink="https://www.patreon.com/15413123/join"
                     ctaVariant="primary"
-                    highlight
+
                 />
 
                 {/* Pro Tier */}
                 <PricingCard
-                    title="Pro"
+                    title="Premium"
                     price="$5"
                     period="/month"
                     features={[
@@ -56,6 +56,7 @@ export default function PricingPage() {
                     cta="Get Premium"
                     ctaLink="https://www.patreon.com/15413123/join"
                     ctaVariant="primary"
+                    highlight
                 />
             </div>
         </div>
