@@ -1,0 +1,58 @@
+---
+title: Introduction
+description: Getting started with ChainCheckAPI
+order: 1
+---
+
+# ChainCheckAPI Introduction
+
+A REST API for validating cryptocurrency addresses across 100+ blockchain networks.
+
+**Base URL**: `https://api.chaincheckapi.com`
+
+## Quick Start
+
+```bash
+# Validate an Ethereum address (no authentication required)
+curl -X POST https://api.chaincheckapi.com/v1/validate \
+  -H "Content-Type: application/json" \
+  -d '{"chain": "ETH", "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"}'
+```
+
+**Response:**
+```json
+{
+  "chain": "ETH",
+  "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+  "valid": true,
+  "usage_left": "Limited by IP (30/hr)"
+}
+```
+
+## Rate Limits
+
+<div className="overflow-x-auto my-8">
+  <table className="w-full border-collapse text-sm text-left">
+    <thead>
+      <tr className="bg-[#252526]">
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Tier</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Requests/Hour</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Authentication</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><strong>Free</strong></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">30</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">None (IP-based)</td>
+      </tr>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><strong>Premium</strong></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">1,000</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">API Key required</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+To upgrade to Premium, [buy the membership on Patreon](https://www.patreon.com/15413123/join).

@@ -1,26 +1,99 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1e1e1e;
+  --foreground: #d4d4d4;
+
+  --vscode-bg: #1e1e1e;
+  --vscode-sidebar: #252526;
+  --vscode-accent: #f7df1e;
+  --vscode-text: #d4d4d4;
+  --vscode-border: #2b2b2b;
+  /* Subtle border */
+  --vscode-hover: #2a2d2e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-vscode-bg: var(--vscode-bg);
+  --color-vscode-sidebar: var(--vscode-sidebar);
+  --color-vscode-accent: var(--vscode-accent);
+  --color-vscode-text: var(--vscode-text);
+  --color-vscode-border: var(--vscode-border);
+  --color-vscode-hover: var(--vscode-hover);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-fira-code);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Force Markdown Table Styles */
+.nextra-container table,
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.9rem;
+}
+
+.nextra-container th,
+.nextra-container td,
+article th,
+article td {
+  border: 1px solid #404040;
+  /* High contrast border */
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.nextra-container th,
+article th {
+  background-color: #262626;
+  /* Dark header */
+  color: #f7df1e;
+  /* Yellow text for headers */
+  font-weight: 600;
+}
+
+.nextra-container tr:nth-child(even),
+article tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.05);
+  /* Striped rows */
+}
+
+
+/* Syntax Highlighting overrides for VS Code vibe if using hljs */
+.hljs {
+  background: #1e1e1e !important;
+  color: #d4d4d4 !important;
+}
+
+.hljs-keyword {
+  color: #569cd6 !important;
+}
+
+.hljs-string {
+  color: #ce9178 !important;
+}
+
+.hljs-function {
+  color: #dcdcaa !important;
+}
+
+.hljs-number {
+  color: #b5cea8 !important;
+}
+
+.hljs-comment {
+  color: #6a9955 !important;
+  font-style: italic;
 }

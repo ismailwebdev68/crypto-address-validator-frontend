@@ -1,65 +1,65 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Network, Zap, DollarSign, ArrowRight } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-3rem)] p-8 max-w-6xl mx-auto">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center text-center space-y-8 mb-20 animate-in fade-in zoom-in duration-500">
+        <div className="space-y-4">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
+            ChainCheck<span className="text-vscode-accent">API</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl md:text-2xl text-gray-400 font-mono">
+            The Lightweight Crypto Validation Layer.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Link
+            href="/docs"
+            className="flex items-center justify-center gap-2 px-8 py-3 bg-vscode-accent text-black font-bold rounded hover:opacity-90 transition-all active:scale-95"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Read the Docs
+            <ArrowRight size={18} />
+          </Link>
+          <Link
+            href="/pricing"
+            className="flex items-center justify-center gap-2 px-8 py-3 border border-vscode-accent text-vscode-accent font-bold rounded hover:bg-vscode-accent/10 transition-all active:scale-95"
           >
-            Documentation
-          </a>
+            Get Premium
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* Features Grid */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+        <FeatureCard
+          icon={<Network size={32} className="text-blue-400" />}
+          title="Multi-Chain"
+          description="Support for over 100+ networks including Bitcoin, Ethereum, Solana, and more."
+        />
+        <FeatureCard
+          icon={<Zap size={32} className="text-vscode-accent" />}
+          title="High Performance"
+          description="Sub-millisecond validation response times with lightweight localized logic."
+        />
+        <FeatureCard
+          icon={<DollarSign size={32} className="text-green-400" />}
+          title="Affordable"
+          description="Generous free tier (30/hr) and affordable premium plans for high volume."
+        />
+      </section>
+    </div>
+  );
+}
+
+function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
+  return (
+    <div className="bg-vscode-sidebar border border-vscode-border p-6 rounded-lg hover:border-vscode-accent/50 transition-colors group">
+      <div className="mb-4 transform group-hover:scale-110 transition-transform duration-300">{icon}</div>
+      <h3 className="text-xl font-bold text-gray-200 mb-2">{title}</h3>
+      <p className="text-gray-400 leading-relaxed">{description}</p>
     </div>
   );
 }

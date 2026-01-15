@@ -1,0 +1,162 @@
+---
+title: API Reference
+description: Detailed documentation of API endpoints
+order: 2
+---
+
+# API Endpoints
+
+## 1. Validate Address
+
+Validates if a cryptocurrency address is correctly formatted for the specified blockchain.
+
+**Endpoint:** `POST /v1/validate`
+
+**Headers:**
+```
+Content-Type: application/json
+x-api-key: your_api_key_here (optional, for Premium tier)
+```
+
+**Request Body:**
+```json
+{
+  "chain": "BTC",
+  "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+}
+```
+
+<div className="overflow-x-auto my-8">
+  <table className="w-full border-collapse text-sm text-left">
+    <thead>
+      <tr className="bg-[#252526]">
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Parameter</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Type</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Required</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>chain</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">string</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Yes</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Cryptocurrency ticker symbol (e.g., ETH, BTC, SOL)</td>
+      </tr>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>address</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">string</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Yes</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Address to validate</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+**Success Response (200):**
+```json
+{
+  "chain": "BTC",
+  "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+  "valid": true,
+  "usage_left": 29
+}
+```
+
+**Error Responses:**
+
+<div className="overflow-x-auto my-8">
+  <table className="w-full border-collapse text-sm text-left">
+    <thead>
+      <tr className="bg-[#252526]">
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Status</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Error</th>
+        <th className="border border-[#404040] px-4 py-3 text-[#f7df1e] font-mono">Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">400</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>Invalid input: 'chain' and 'address' must be strings</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Missing or invalid parameters</td>
+      </tr>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">400</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>Unsupported chain: XYZ</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Chain not supported</td>
+      </tr>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">403</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>Invalid or inactive API key</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Invalid Premium key</td>
+      </tr>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">429</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>Free tier limit exceeded (30/hr)</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Rate limit reached</td>
+      </tr>
+      <tr className="hover:bg-white/5 transition-colors">
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">429</td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300"><code>Hourly rate limit exceeded</code></td>
+        <td className="border border-[#404040] px-4 py-3 text-gray-300">Premium tier limit reached</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+---
+
+## 2. List Supported Chains
+
+Returns all supported cryptocurrency ticker symbols.
+
+**Endpoint:** `GET /v1/chains`
+
+**Headers:** None required
+
+**Success Response (200):**
+```json
+{
+  "object": "list",
+  "count": 124,
+  "data": [
+    "1INCH", "ADA", "AAVE", "ALGO", "APE", "ARB", "AVAX", "BCH", "BNB", 
+    "BTC", "DOGE", "DOT", "ETH", "LTC", "MATIC", "SOL", "TRX", "USDC", 
+    "USDT", "XRP", ...
+  ]
+}
+```
+
+---
+
+## 3. Check Usage
+
+Returns your current request usage and remaining quota.
+
+**Endpoint:** `GET /v1/usage`
+
+**Headers:**
+```
+x-api-key: your_api_key_here (optional)
+```
+
+**Success Response (200):**
+
+*Free Tier (no API key):*
+```json
+{
+  "plan": "free_public",
+  "limit": "30/hour",
+  "message": "You are using the free public tier via IP address."
+}
+```
+
+*Premium Tier (with API key):*
+```json
+{
+  "plan": "premium",
+  "usage": 42,
+  "limit": 1000,
+  "period": "Hourly"
+}
+```

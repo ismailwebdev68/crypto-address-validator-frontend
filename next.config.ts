@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: 'export',
+  // Optional: Optimize images for static export if needed (unoptimized: true is default for export usually, but explicit is good)
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
