@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import { Inter, Fira_Code } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -15,6 +16,9 @@ const firaCode = Fira_Code({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://chaincheckapi.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: "ChainCheckAPI - Crypto Address Validation API",
     template: "%s | ChainCheckAPI",
@@ -67,6 +71,7 @@ export default function RootLayout({
         <main className="pt-12 min-h-screen">
           {children}
         </main>
+        <Analytics />
       </body>
     </html>
   );
