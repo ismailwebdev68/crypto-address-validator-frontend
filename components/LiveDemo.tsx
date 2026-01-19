@@ -27,8 +27,8 @@ function TabbedOutput({
                 <button
                     onClick={() => onTabChange('raw')}
                     className={`px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'raw'
-                            ? 'text-vscode-accent border-b-2 border-vscode-accent'
-                            : 'text-gray-400 hover:text-white'
+                        ? 'text-vscode-accent border-b-2 border-vscode-accent'
+                        : 'text-gray-400 hover:text-white'
                         }`}
                 >
                     Raw JSON
@@ -36,8 +36,8 @@ function TabbedOutput({
                 <button
                     onClick={() => onTabChange('easy')}
                     className={`px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'easy'
-                            ? 'text-vscode-accent border-b-2 border-vscode-accent'
-                            : 'text-gray-400 hover:text-white'
+                        ? 'text-vscode-accent border-b-2 border-vscode-accent'
+                        : 'text-gray-400 hover:text-white'
                         }`}
                 >
                     Easy View
@@ -75,8 +75,8 @@ export function LiveDemo() {
     const [chainsTab, setChainsTab] = useState<TabType>('raw');
 
     // Validate state
-    const [chain, setChain] = useState('');
-    const [address, setAddress] = useState('');
+    const [chain, setChain] = useState('ETH');
+    const [address, setAddress] = useState('0x94117573F3B417FE56F609C75E3d78626dA6DbD1');
     const [validateResult, setValidateResult] = useState<Record<string, unknown> | null>(null);
     const [validateLoading, setValidateLoading] = useState(false);
     const [validateTab, setValidateTab] = useState<TabType>('raw');
@@ -198,7 +198,7 @@ export function LiveDemo() {
             <section className="bg-vscode-sidebar border border-vscode-border rounded-xl p-6">
                 <div className="mb-4">
                     <h3 className="text-lg font-bold text-white">POST /v1/validate</h3>
-                    <p className="text-sm text-gray-400">Validate a cryptocurrency address</p>
+                    <p className="text-sm text-gray-400">Validate a cryptocurrency address (default values are added)</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4">

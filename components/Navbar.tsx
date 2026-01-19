@@ -20,13 +20,6 @@ export function Navbar() {
             <div className="hidden md:flex items-center gap-6 text-sm text-gray-400">
                 <NavLink href="/" icon={null} label="Home" />
                 <NavLink href="/docs" icon={<Book size={14} />} label="Docs" />
-                <NavLink href="/pricing" icon={<CreditCard size={14} />} label="Pricing" />
-
-                {/* Status Indicator
-                <div className="flex items-center gap-1.5 text-xs text-gray-400 border-l border-vscode-border pl-6">
-                    <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span>99.9% Uptime</span>
-                </div> */}
 
                 {/* Get Premium Button */}
                 <Link
