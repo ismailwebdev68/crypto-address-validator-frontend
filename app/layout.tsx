@@ -72,6 +72,24 @@ export default function RootLayout({
           {children}
         </main>
         <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": "ChainCheckAPI",
+              "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "Any",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              "description": "Validate cryptocurrency addresses across 100+ blockchain networks instantly via REST API."
+            })
+          }}
+        />
       </body>
     </html>
   );
