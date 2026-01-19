@@ -64,14 +64,45 @@ export default function Home() {
         </section>
 
         {/* Supported Chains Strip - Official Logos */}
+        {/* Supported Chains Strip - Official Logos */}
         <SupportedChains />
 
         {/* Features Grid - Lazy Loaded */}
-        <LazyFeatureCards />
+        <section className="space-y-8 my-16">
+          <h2 className="text-3xl font-bold text-center text-white">Why Developers Choose ChainCheckAPI</h2>
+          <LazyFeatureCards />
+        </section>
       </div>
 
       {/* Footer - Homepage Only */}
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "ChainCheckAPI",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Cloud/Web",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "name": "Free Tier"
+              },
+              {
+                "@type": "Offer",
+                "price": "5",
+                "priceCurrency": "USD",
+                "name": "Premium Tier"
+              }
+            ],
+            "description": "Validate wallet addresses instantly across 100+ networks including Bitcoin, Ethereum, and Solana. The fastest, most affordable crypto validation API."
+          })
+        }}
+      />
     </>
   );
 }

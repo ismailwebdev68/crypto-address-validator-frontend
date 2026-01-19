@@ -5,7 +5,7 @@ import { memo } from 'react';
 // Official Bitcoin logo SVG path
 const BitcoinLogo = memo(function BitcoinLogo() {
     return (
-        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Bitcoin">
+        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Bitcoin logo validation supported">
             <circle cx="16" cy="16" r="16" fill="#F7931A" />
             <path
                 fill="#FFFFFF"
@@ -18,7 +18,7 @@ const BitcoinLogo = memo(function BitcoinLogo() {
 // Official Ethereum logo SVG
 const EthereumLogo = memo(function EthereumLogo() {
     return (
-        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Ethereum">
+        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Ethereum logo validation supported">
             <circle cx="16" cy="16" r="16" fill="#627EEA" />
             <path fill="#FFFFFF" fillOpacity="0.6" d="M16.5 4v8.87l7.5 3.35z" />
             <path fill="#FFFFFF" d="M16.5 4L9 16.22l7.5-3.35z" />
@@ -33,7 +33,7 @@ const EthereumLogo = memo(function EthereumLogo() {
 // Official Solana logo SVG - gradient shows on hover due to grayscale-0
 const SolanaLogo = memo(function SolanaLogo() {
     return (
-        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Solana">
+        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Solana logo validation supported">
             <circle cx="16" cy="16" r="16" fill="#1E1E1E" />
             <defs>
                 <linearGradient id="solana-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -52,7 +52,7 @@ const SolanaLogo = memo(function SolanaLogo() {
 // Official Polygon (MATIC) logo SVG
 const PolygonLogo = memo(function PolygonLogo() {
     return (
-        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Polygon">
+        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Polygon logo validation supported">
             <circle cx="16" cy="16" r="16" fill="#8247E5" />
             <path
                 fill="#FFFFFF"
@@ -65,7 +65,7 @@ const PolygonLogo = memo(function PolygonLogo() {
 // Official Avalanche logo SVG
 const AvalancheLogo = memo(function AvalancheLogo() {
     return (
-        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Avalanche">
+        <svg viewBox="0 0 32 32" className="w-12 h-12" aria-label="Avalanche logo validation supported">
             <circle cx="16" cy="16" r="16" fill="#E84142" />
             <path
                 fill="#FFFFFF"
@@ -96,9 +96,9 @@ export function SupportedChains() {
     return (
         <section className="py-10 mb-16 border-y border-vscode-border">
             <div className="text-center mb-8">
-                <p className="text-sm text-gray-500 uppercase tracking-widest">
+                <h2 className="text-sm text-gray-500 uppercase tracking-widest">
                     Trusted validation for the world&apos;s top networks
-                </p>
+                </h2>
             </div>
             <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
                 <ChainLogo name="Bitcoin" Logo={BitcoinLogo} />

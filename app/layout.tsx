@@ -20,23 +20,23 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    default: "ChainCheckAPI - Crypto Address Validation API",
+    default: "ChainCheckAPI - The Lightweight Crypto Validation Layer for Developers",
     template: "%s | ChainCheckAPI",
   },
-  description: "Validate cryptocurrency addresses across 100+ blockchain networks instantly. Secure, lightweight, and developer-friendly REST API.",
-  keywords: ["crypto address validator", "blockchain api", "bitcoin validation", "ethereum address check", "crypto api"],
+  description: "Validate wallet addresses instantly across 100+ networks including Bitcoin, Ethereum, and Solana. The fastest, most affordable crypto validation API.",
+  keywords: ["crypto address validator", "web3 api", "bitcoin validation", "ethereum address check", "blockchain development tools", "api for developers"],
   authors: [{ name: "ChainCheckAPI Team" }],
   creator: "ChainCheckAPI",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://chaincheckapi.com",
-    title: "ChainCheckAPI - The Lightweight Crypto Validation Layer",
-    description: "Validate cryptocurrency addresses across 100+ blockchain networks instantly. Eliminate errors and lost funds.",
+    title: "ChainCheckAPI - The Lightweight Crypto Validation Layer for Developers",
+    description: "Validate wallet addresses instantly across 100+ networks including Bitcoin, Ethereum, and Solana. The fastest, most affordable crypto validation API.",
     siteName: "ChainCheckAPI",
     images: [
       {
-        url: "/og-image.png", // We'll need to generate this or use a placeholder
+        url: "/opengraph-image", // Points to the generated opengraph-image.tsx endpoint
         width: 1200,
         height: 630,
         alt: "ChainCheckAPI Preview",
@@ -56,8 +56,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ChainCheckAPI - Crypto Address Validation API",
-    description: "Validate cryptocurrency addresses across 100+ blockchain networks instantly.",
+    title: "ChainCheckAPI - The Lightweight Crypto Validation Layer for Developers",
+    description: "Validate wallet addresses instantly across 100+ networks including Bitcoin, Ethereum, and Solana.",
     images: ["/opengraph-image"],
   },
 };
@@ -82,24 +82,6 @@ export default function RootLayout({
           {children}
         </main>
         <Analytics />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              "name": "ChainCheckAPI",
-              "applicationCategory": "DeveloperApplication",
-              "operatingSystem": "Any",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              },
-              "description": "Validate cryptocurrency addresses across 100+ blockchain networks instantly via REST API."
-            })
-          }}
-        />
       </body>
     </html>
   );
