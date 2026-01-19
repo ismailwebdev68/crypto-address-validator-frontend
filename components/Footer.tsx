@@ -31,7 +31,13 @@ function DiscordIcon() {
 }
 
 // Footer Link Component
-function FooterLink({ href, children, hasStatus, ...props }: { href: string; children: React.ReactNode; hasStatus?: boolean;[key: string]: any }) {
+interface FooterLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+    href: string;
+    children: React.ReactNode;
+    hasStatus?: boolean;
+}
+
+function FooterLink({ href, children, hasStatus, ...props }: FooterLinkProps) {
     const isExternal = href.startsWith('http');
 
     if (isExternal) {
