@@ -14,6 +14,14 @@
   --vscode-border: #2b2b2b;
   /* Subtle border */
   --vscode-hover: #2a2d2e;
+
+  /* New design system colors */
+  --card-bg: #1a1a1a;
+  --card-border: #333333;
+  --code-bg: #0d1117;
+  --code-header: #161b22;
+  --status-green: #22c55e;
+  --premium-gold: #ffd600;
 }
 
 @theme inline {

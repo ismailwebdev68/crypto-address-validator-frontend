@@ -54,6 +54,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "ChainCheckAPI - Crypto Address Validation API",
+    description: "Validate cryptocurrency addresses across 100+ blockchain networks instantly.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function RootLayout({
@@ -63,12 +69,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body
         suppressHydrationWarning
         className={`${inter.variable} ${firaCode.variable} antialiased bg-vscode-bg text-vscode-text font-sans`}
       >
         <Navbar />
-        <main className="pt-12 min-h-screen">
+        <main className="pt-12">
           {children}
         </main>
         <Analytics />

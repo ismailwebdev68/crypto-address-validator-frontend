@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 export default function PricingPage() {
     return (
         <div className="flex flex-col items-center justify-center min-h-[calc(100vh-6rem)] p-8">
-            <div className="text-center mb-12">
-                <h1 className="text-4xl font-bold text-white mb-4">Simple, Transparent Pricing</h1>
-                <p className="text-gray-400">Support the development and get higher limits.</p>
+            <div className="text-center mb-16">
+                <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Simple, Transparent Pricing</h1>
+                <p className="text-gray-400 text-lg">Support the development and get higher limits.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl">
-                {/* Hacker Tier */}
+                {/* Basic Tier */}
                 <PricingCard
                     title="Basic"
                     price="$0"
@@ -32,7 +32,7 @@ export default function PricingPage() {
                     ]}
                     cta="Start Building"
                     ctaLink="/docs"
-                    ctaVariant="outline"
+                    ctaVariant="ghost"
                 />
 
                 {/* Supporter Tier */}
@@ -48,11 +48,10 @@ export default function PricingPage() {
                     ]}
                     cta="Become a Supporter"
                     ctaLink="https://www.patreon.com/15413123/join"
-                    ctaVariant="primary"
-
+                    ctaVariant="outline"
                 />
 
-                {/* Pro Tier */}
+                {/* Premium Tier */}
                 <PricingCard
                     title="Premium"
                     price="$5"
@@ -80,7 +79,7 @@ function PricingCard({
     features,
     cta,
     ctaLink,
-    ctaVariant = 'outline',
+    ctaVariant = 'ghost',
     highlight = false
 }: {
     title: string,
@@ -89,46 +88,71 @@ function PricingCard({
     features: string[],
     cta: string,
     ctaLink: string,
-    ctaVariant?: 'primary' | 'outline',
+    ctaVariant?: 'primary' | 'outline' | 'ghost',
     highlight?: boolean
 }) {
+    // Card styling based on highlight state
+    const cardClasses = highlight
+        ? 'border-[var(--premium-gold)]/30 shadow-[0_0_30px_rgba(255,214,0,0.1)] hover:border-[var(--premium-gold)]/50 hover:shadow-[0_0_40px_rgba(255,214,0,0.15)]'
+        : 'border-[var(--card-border)] hover:border-gray-500';
+
+    // Button styling based on variant
+    const getButtonClasses = () => {
+        switch (ctaVariant) {
+            case 'primary':
+                // Solid yellow - Premium tier
+                return 'bg-[var(--premium-gold)] text-black font-bold hover:bg-yellow-400 shadow-lg shadow-yellow-500/20';
+            case 'outline':
+                // Outlined yellow - Supporter tier
+                return 'border-2 border-[var(--premium-gold)] text-[var(--premium-gold)] hover:bg-[var(--premium-gold)]/10 font-semibold';
+            case 'ghost':
+            default:
+                // Ghost/dark - Basic tier
+                return 'bg-[var(--card-border)] text-gray-300 hover:bg-gray-700 font-medium';
+        }
+    };
+
     return (
         <div className={`
-      relative flex flex-col p-8 rounded-xl border bg-vscode-sidebar
-      ${highlight ? 'border-vscode-accent shadow-[0_0_20px_rgba(247,223,30,0.1)]' : 'border-vscode-border'}
-      transition-transform hover:-translate-y-1
-    `}>
+            relative flex flex-col p-8 rounded-xl border bg-[var(--card-bg)]
+            ${cardClasses}
+            transition-all duration-300 hover:-translate-y-2
+        `}>
+            {/* Most Popular Badge */}
             {highlight && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-vscode-accent text-black text-xs font-bold rounded-full">
-                    MOST POPULAR
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-[var(--premium-gold)] text-black text-xs font-bold uppercase tracking-wider rounded-full shadow-lg">
+                    Most Popular
                 </span>
             )}
 
-            <h3 className="text-xl font-bold text-gray-200 mb-2">{title}</h3>
-            <div className="flex items-baseline mb-6">
-                <span className="text-4xl font-bold text-white">{price}</span>
-                <span className="text-gray-500 ml-1">{period}</span>
+            {/* Plan Title */}
+            <h3 className="text-xl font-bold text-gray-200 mb-4">{title}</h3>
+
+            {/* Price Display - Emphasized */}
+            <div className="flex items-baseline mb-8">
+                <span className="text-5xl font-bold text-white tracking-tight">{price}</span>
+                <span className="text-gray-500 ml-2 text-base">{period}</span>
             </div>
 
+            {/* Feature List with Green Checkmarks */}
             <ul className="flex-1 space-y-4 mb-8">
                 {features.map((feature, i) => (
                     <li key={i} className="flex items-start text-sm text-gray-300">
-                        <Check size={16} className="text-vscode-accent mr-2 mt-0.5" />
-                        {feature}
+                        <Check size={18} className="text-green-400 mr-3 mt-0.5 flex-shrink-0" />
+                        <span>{feature}</span>
                     </li>
                 ))}
             </ul>
 
+            {/* CTA Button */}
             <a
                 href={ctaLink}
                 target={ctaLink.startsWith('http') ? '_blank' : undefined}
                 rel={ctaLink.startsWith('http') ? 'noopener noreferrer' : undefined}
                 className={`
-          w-full py-3 text-center rounded font-bold transition-colors
-          ${ctaVariant === 'primary'
-                        ? 'bg-vscode-accent text-black hover:opacity-90'
-                        : 'border border-vscode-border text-white hover:bg-vscode-border'}
-        `}
+                    w-full py-3.5 text-center rounded-lg transition-all duration-200
+                    ${getButtonClasses()}
+                `}
             >
                 {cta}
             </a>

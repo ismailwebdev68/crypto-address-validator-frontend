@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Terminal, Book, CreditCard, Menu, X } from 'lucide-react';
+import { Terminal, Book, CreditCard, Menu, X, Crown } from 'lucide-react';
 import { useState } from 'react';
 
 export function Navbar() {
@@ -21,6 +21,21 @@ export function Navbar() {
                 <NavLink href="/" icon={null} label="Home" />
                 <NavLink href="/docs" icon={<Book size={14} />} label="Docs" />
                 <NavLink href="/pricing" icon={<CreditCard size={14} />} label="Pricing" />
+
+                {/* Status Indicator
+                <div className="flex items-center gap-1.5 text-xs text-gray-400 border-l border-vscode-border pl-6">
+                    <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                    <span>99.9% Uptime</span>
+                </div> */}
+
+                {/* Get Premium Button */}
+                <Link
+                    href="/pricing"
+                    className="flex items-center gap-1.5 px-4 py-1.5 text-sm font-semibold border border-[var(--premium-gold)] text-[var(--premium-gold)] rounded hover:bg-[var(--premium-gold)] hover:text-black transition-colors"
+                >
+                    <Crown size={14} />
+                    Get Premium
+                </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -37,6 +52,22 @@ export function Navbar() {
                     <NavLink href="/" icon={null} label="Home" onClick={() => setIsOpen(false)} />
                     <NavLink href="/docs" icon={<Book size={14} />} label="Docs" onClick={() => setIsOpen(false)} />
                     <NavLink href="/pricing" icon={<CreditCard size={14} />} label="Pricing" onClick={() => setIsOpen(false)} />
+
+                    {/* Mobile Status Indicator */}
+                    <div className="flex items-center gap-1.5 text-xs text-gray-400 pt-2 border-t border-vscode-border">
+                        <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                        <span>99.9% Uptime</span>
+                    </div>
+
+                    {/* Mobile Get Premium Button */}
+                    <Link
+                        href="/pricing"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold border border-[var(--premium-gold)] text-[var(--premium-gold)] rounded hover:bg-[var(--premium-gold)] hover:text-black transition-colors"
+                    >
+                        <Crown size={14} />
+                        Get Premium
+                    </Link>
                 </div>
             )}
         </nav>
@@ -55,3 +86,4 @@ function NavLink({ href, icon, label, onClick }: { href: string, icon: React.Rea
         </Link>
     );
 }
+
